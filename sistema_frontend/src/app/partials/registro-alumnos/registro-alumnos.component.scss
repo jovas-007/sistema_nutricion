@@ -1,0 +1,164 @@
+.wrapper{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  padding: 30px 20px;
+  min-height: 100vh;
+}
+
+.section-registro{
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 51, 102, 0.15);
+  overflow: hidden;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.body-registro{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 40px;
+  gap: 1rem;
+  background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+}
+
+.title-user{
+  font-size: 1.4em;
+  text-align: center;
+  font-family: Nexa-Bold, Arial, sans-serif;
+  letter-spacing: 0.5px;
+  color: #003366;
+  text-transform: uppercase;
+  opacity: 1;
+  font-weight: 700;
+  width: 100%;
+  margin-bottom: 10px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #FFC72C;
+}
+.section-buttons{
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 20px;
+  padding-bottom: 1rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.section-buttons button {
+  width: 48%;
+  height: 48px;
+  font-size: 1.05em;
+  font-weight: 600;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #003366 0%, #00509E 100%)!important;
+  border: none!important;
+  color: white;
+  font-family: Nexa-Bold, Arial, sans-serif;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #00509E 0%, #0066CC 100%)!important;
+  box-shadow: 0 4px 12px rgba(0, 51, 102, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-danger{
+  background: linear-gradient(135deg, #e53935 0%, #c62828 100%)!important;
+  border: none!important;
+  color: white;
+  font-family: Nexa-Bold, Arial, sans-serif;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #c62828 0%, #b71c1c 100%)!important;
+  box-shadow: 0 4px 12px rgba(229, 57, 53, 0.4);
+  transform: translateY(-2px);
+}
+
+mat-form-field{
+  width: 100%!important;
+  height: 48px!important;
+  text-align: left!important;
+}
+
+//Estilos mat-input
+::ng-deep .mat-focused .mat-form-field-label {
+  text-align: left;
+  font-family: Nexa, Arial, sans-serif!important;
+  font-size: 13px;
+  letter-spacing: 0px;
+  color: #003366 !important;
+  opacity: 1;
+}
+::ng-deep .mat-input-element{
+  text-align: left;
+  font-family: Nexa, Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0px;
+  color: #333 !important;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
+  color: #003366;
+  background-color: #FFFFFF;
+}
+
+//Cambiar focused de mat-input
+::ng-deep .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+  color: #003366!important;
+}
+
+.eye-icon {
+  cursor: pointer;
+  color: #003366;
+  transition: color 0.2s ease;
+}
+
+.eye-icon:hover {
+  color: #FFC72C;
+}
+
+.invalid-feedback {
+  color: #d32f2f;
+  font-size: 0.85em;
+  margin-top: -8px;
+  margin-bottom: 8px;
+  padding-left: 5px;
+  font-weight: 500;
+}

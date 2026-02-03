@@ -1,0 +1,223 @@
+<div class="cambios-container">
+  <h2 class="section-title">Cambios en Citas</h2>
+
+  <div class="alert success" *ngIf="success">
+    <i class="fas fa-check-circle"></i>
+    <span>{{ success }}</span>
+  </div>
+
+  <div class="alert error" *ngIf="error">
+    <i class="fas fa-exclamation-circle"></i>
+    <span>{{ error }}</span>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>Cargando cambios...</p>
+  </div>
+
+  <div class="no-cambios" *ngIf="!loading && solicitudesReprogramacion.length === 0 && citasCanceladas.length === 0">
+    <i class="fas fa-check-circle"></i>
+    <h3>No hay cambios pendientes</h3>
+    <p>Todas las solicitudes han sido atendidas</p>
+  </div>
+
+  <div *ngIf="!loading">
+    <!-- Solicitudes de Reprogramación -->
+    <div class="seccion" *ngIf="solicitudesReprogramacion.length > 0">
+      <h3 class="subsection-title">
+        <i class="fas fa-redo"></i>
+        Solicitudes de Reprogramación ({{ solicitudesReprogramacion.length }})
+      </h3>
+
+      <div class="cambios-list">
+        <div class="cambio-card reprogramacion" *ngFor="let cita of solicitudesReprogramacion">
+          <div class="cambio-header">
+            <span class="badge badge-reprogramacion">
+              Reprogramación Solicitada
+            </span>
+            <span class="cambio-date">
+              {{ formatDateTime(cita.update!) }}
+            </span>
+          </div>
+
+          <div class="cambio-body">
+            <div class="cambio-info">
+              <div class="info-section">
+                <h4>Paciente</h4>
+                <p><strong>{{ cita.alumno_nombre }}</strong></p>
+              </div>
+
+              <div class="info-section">
+                <h4>Cita Actual</h4>
+                <p class="fecha-actual">
+                  <i class="fas fa-calendar"></i>
+                  {{ formatDate(cita.fecha) }}
+                </p>
+                <p class="hora-actual">
+                  <i class="fas fa-clock"></i>
+                  {{ cita.hora_inicio }} - {{ cita.hora_fin }}
+                </p>
+              </div>
+
+              <div class="info-section nueva-fecha">
+                <h4>Nueva Fecha Propuesta</h4>
+                <p class="fecha-nueva">
+                  <i class="fas fa-calendar-check"></i>
+                  {{ formatDate(cita.fecha_reprogramada!) }}
+                </p>
+                <p class="hora-nueva">
+                  <i class="fas fa-clock"></i>
+                  {{ cita.hora_inicio_reprogramada }} - {{ cita.hora_fin_reprogramada }}
+                </p>
+              </div>
+
+              <div class="info-section" *ngIf="cita.motivo_reprogramacion">
+                <h4>Motivo</h4>
+                <p class="motivo">{{ cita.motivo_reprogramacion }}</p>
+              </div>
+            </div>
+
+            <div class="cambio-actions">
+              <button 
+                class="btn-aceptar"
+                (click)="openAceptarModal(cita)">
+                <i class="fas fa-check"></i>
+                <span>Aceptar</span>
+              </button>
+
+              <button 
+                class="btn-rechazar"
+                (click)="openRechazarModal(cita)">
+                <i class="fas fa-times"></i>
+                <span>Rechazar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Citas Canceladas Recientemente -->
+    <div class="seccion" *ngIf="citasCanceladas.length > 0">
+      <h3 class="subsection-title">
+        <i class="fas fa-times-circle"></i>
+        Citas Canceladas Recientemente ({{ citasCanceladas.length }})
+      </h3>
+
+      <div class="cambios-list">
+        <div class="cambio-card cancelada" *ngFor="let cita of citasCanceladas">
+          <div class="cambio-header">
+            <span class="badge badge-cancelada">
+              Cancelada
+            </span>
+            <span class="cambio-date">
+              {{ formatDateTime(cita.update!) }}
+            </span>
+          </div>
+
+          <div class="cambio-body">
+            <div class="cambio-info">
+              <div class="info-section">
+                <h4>Paciente</h4>
+                <p><strong>{{ cita.alumno_nombre }}</strong></p>
+              </div>
+
+              <div class="info-section">
+                <h4>Cita Cancelada</h4>
+                <p class="fecha-cancelada">
+                  <i class="fas fa-calendar"></i>
+                  {{ formatDate(cita.fecha) }}
+                </p>
+                <p class="hora-cancelada">
+                  <i class="fas fa-clock"></i>
+                  {{ cita.hora_inicio }} - {{ cita.hora_fin }}
+                </p>
+              </div>
+
+              <div class="info-section" *ngIf="cita.motivo_cancelacion">
+                <h4>Motivo de la Cancelación</h4>
+                <p class="motivo">{{ cita.motivo_cancelacion }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Aceptar Reprogramación -->
+<div class="modal-overlay" *ngIf="showAceptarModal" (click)="closeAceptarModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Aceptar Reprogramación</h3>
+      <button class="close-btn" (click)="closeAceptarModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p>¿Estás seguro de que deseas aceptar esta solicitud de reprogramación?</p>
+      
+      <div class="cita-details" *ngIf="citaAceptar">
+        <p><strong>Paciente:</strong> {{ citaAceptar.alumno_nombre }}</p>
+        <p><strong>Fecha actual:</strong> {{ formatDate(citaAceptar.fecha) }} - {{ citaAceptar.hora_inicio }} a {{ citaAceptar.hora_fin }}</p>
+        <p><strong>Nueva fecha:</strong> {{ formatDate(citaAceptar.fecha_reprogramada!) }} - {{ citaAceptar.hora_inicio_reprogramada }} a {{ citaAceptar.hora_fin_reprogramada }}</p>
+      </div>
+
+      <div class="info-note">
+        <i class="fas fa-info-circle"></i>
+        <p>La cita se actualizará con la nueva fecha y hora. El paciente será notificado automáticamente.</p>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeAceptarModal()">
+        Cancelar
+      </button>
+      <button class="btn-success" (click)="aceptarReprogramacion()">
+        Confirmar Aceptación
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Rechazar Reprogramación -->
+<div class="modal-overlay" *ngIf="showRechazarModal" (click)="closeRechazarModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Rechazar Reprogramación</h3>
+      <button class="close-btn" (click)="closeRechazarModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p>¿Deseas rechazar esta solicitud de reprogramación?</p>
+      
+      <div class="cita-details" *ngIf="citaRechazar">
+        <p><strong>Paciente:</strong> {{ citaRechazar.alumno_nombre }}</p>
+        <p><strong>Fecha solicitada:</strong> {{ formatDate(citaRechazar.fecha_reprogramada!) }}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="motivoRechazo">Motivo del rechazo (opcional)</label>
+        <textarea 
+          id="motivoRechazo"
+          [(ngModel)]="motivoRechazo"
+          rows="3"
+          placeholder="Explica brevemente el motivo del rechazo (se notificará al paciente)..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeRechazarModal()">
+        Cancelar
+      </button>
+      <button class="btn-danger" (click)="rechazarReprogramacion()">
+        Confirmar Rechazo
+      </button>
+    </div>
+  </div>
+</div>

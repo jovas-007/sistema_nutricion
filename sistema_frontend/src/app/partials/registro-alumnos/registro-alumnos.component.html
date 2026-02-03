@@ -1,0 +1,118 @@
+<div class="wrapper">
+    <!-- Va a englobar todo el formulario con la cabecera -->
+    <div class="section-registro">
+        <div class="body-registro">
+            <div class="row mt-3 mb-3">
+                <div class="form-group col-12">
+                    <label class="title-user" for="tipo_usuario">Ingresa Los Datos Del Alumno</label>
+                </div>
+            </div>
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Matrícula</mat-label>
+                <input matInput [(ngModel)]="alumno.matricula" name="id" placeholder="Escribe la matrícula del alumno" [disabled]="editar" (blur)="formatearMatricula()">
+            </mat-form-field>
+            <div *ngIf="errors.matricula" class="invalid-feedback">{{ errors.matricula }}</div>
+
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Nombre</mat-label>
+                <input matInput [(ngModel)]="alumno.nombre" placeholder="Escribe nombre">
+            </mat-form-field>
+            <div *ngIf="errors.nombre" class="invalid-feedback">{{ errors.nombre }}</div>
+
+            <div class="row">
+                <div class="col-6">
+                    <mat-form-field class="mat-input" appearance="outline">
+                        <mat-label>Apellido Paterno</mat-label>
+                        <input matInput [(ngModel)]="alumno.apellido_paterno" placeholder="Apellido paterno">
+                    </mat-form-field>
+                    <div *ngIf="errors.apellido_paterno" class="invalid-feedback">{{ errors.apellido_paterno }}</div>
+                </div>
+                <div class="col-6">
+                    <mat-form-field class="mat-input" appearance="outline">
+                        <mat-label>Apellido Materno</mat-label>
+                        <input matInput [(ngModel)]="alumno.apellido_materno" placeholder="Apellido materno">
+                    </mat-form-field>
+                    <div *ngIf="errors.apellido_materno" class="invalid-feedback">{{ errors.apellido_materno }}</div>
+                </div>
+            </div>
+
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Correo electrónico</mat-label>
+                <input matInput [(ngModel)]="alumno.email" placeholder="Escribe correo electrónico" [disabled]="editar">
+            </mat-form-field>
+            <div *ngIf="errors.email" class="invalid-feedback">{{ errors.email }}</div>
+
+            <div class="row">
+                <div class="col-6">
+                    <mat-form-field class="mat-input" appearance="outline">
+                        <mat-label>Semestre</mat-label>
+                        <input matInput [(ngModel)]="alumno.semestre" type="number" min="1" max="12" placeholder="Semestre">
+                    </mat-form-field>
+                    <div *ngIf="errors.semestre" class="invalid-feedback">{{ errors.semestre }}</div>
+                </div>
+                <div class="col-6">
+                    <mat-form-field class="mat-input" appearance="outline">
+                        <mat-label>Carrera</mat-label>
+                        <input matInput [(ngModel)]="alumno.carrera" placeholder="Nombre de la carrera">
+                    </mat-form-field>
+                    <div *ngIf="errors.carrera" class="invalid-feedback">{{ errors.carrera }}</div>
+                </div>
+            </div>
+
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Fecha de Nacimiento</mat-label>
+                <input matInput [(ngModel)]="alumno.fecha_nacimiento" type="date" placeholder="dd/mm/aaaa">
+            </mat-form-field>
+            <div *ngIf="errors.fecha_nacimiento" class="invalid-feedback">{{ errors.fecha_nacimiento }}</div>
+
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Sexo</mat-label>
+                <mat-select [(ngModel)]="alumno.sexo" placeholder="Selecciona el sexo">
+                    <mat-option value="Masculino">Masculino</mat-option>
+                    <mat-option value="Femenino">Femenino</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <div *ngIf="errors.sexo" class="invalid-feedback">{{ errors.sexo }}</div>
+
+            <div class="row">
+                <div class="col-6">
+                    <mat-form-field class="mat-input" appearance="outline">
+                        <mat-label>Peso (kg)</mat-label>
+                        <input matInput [(ngModel)]="alumno.peso" type="number" step="0.01" min="30" max="300" placeholder="Peso en kg" (blur)="validarNumeroPositivo('peso')">
+                    </mat-form-field>
+                    <div *ngIf="errors.peso" class="invalid-feedback">{{ errors.peso }}</div>
+                </div>
+                <div class="col-6">
+                    <mat-form-field class="mat-input" appearance="outline">
+                        <mat-label>Altura (cm)</mat-label>
+                        <input matInput [(ngModel)]="alumno.altura" type="number" step="0.01" min="100" max="250" placeholder="Altura en cm" (blur)="validarNumeroPositivo('altura')">
+                    </mat-form-field>
+                    <div *ngIf="errors.altura" class="invalid-feedback">{{ errors.altura }}</div>
+                </div>
+            </div>
+
+            <mat-form-field class="mat-input" appearance="outline" *ngIf="!editar">
+                <mat-label>Contraseña</mat-label>
+                <input matInput [(ngModel)]="alumno.password" type="{{ inputType_1 }}" placeholder="Escribe contraseña">
+                <mat-icon matSuffix class="eye-icon" (click)="showPassword()">{{hide_1 ? 'visibility_off' :
+                    'visibility'}}</mat-icon>
+            </mat-form-field>
+            <div *ngIf="errors.password" class="invalid-feedback">{{ errors.password }}</div>
+
+            <mat-form-field class="mat-input" appearance="outline" *ngIf="!editar">
+                <mat-label>Confirmar contraseña</mat-label>
+                <input matInput [(ngModel)]="alumno.confirmar_password" type="{{ inputType_2 }}"
+                    placeholder="Confirma la contraseña">
+                <mat-icon matSuffix class="eye-icon" (click)="showPwdConfirmar()">{{hide_2 ? 'visibility_off' :
+                    'visibility'}}</mat-icon>
+            </mat-form-field>
+            <div *ngIf="errors.confirmar_password" class="invalid-feedback">{{ errors.confirmar_password }}</div>
+
+            <div class="section-buttons">
+                <button class="btn btn-danger" (click)="regresar()">Cancelar</button>
+                <button *ngIf="!editar" class="btn btn-primary" type="submit" (click)="registrar()">Registrar</button>
+                <button *ngIf="editar" class="btn btn-primary" type="submit" (click)="actualizar()">Actualizar</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,298 @@
+<div class="citas-container">
+  <h2 class="section-title">Mis Citas</h2>
+
+  <div class="alert success" *ngIf="success">
+    <i class="fas fa-check-circle"></i>
+    <span>{{ success }}</span>
+  </div>
+
+  <div class="alert error" *ngIf="error">
+    <i class="fas fa-exclamation-circle"></i>
+    <span>{{ error }}</span>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-bar">
+    <button 
+      class="filter-btn"
+      [class.active]="filtroActivo === 'proximas'"
+      (click)="cambiarFiltro('proximas')">
+      <i class="fas fa-clock"></i>
+      Próximas
+    </button>
+    <button 
+      class="filter-btn"
+      [class.active]="filtroActivo === 'hoy'"
+      (click)="cambiarFiltro('hoy')">
+      <i class="fas fa-calendar-day"></i>
+      Hoy
+    </button>
+    <button 
+      class="filter-btn"
+      [class.active]="filtroActivo === 'manana'"
+      (click)="cambiarFiltro('manana')">
+      <i class="fas fa-calendar-plus"></i>
+      Mañana
+    </button>
+    <button 
+      class="filter-btn"
+      [class.active]="filtroActivo === 'semana'"
+      (click)="cambiarFiltro('semana')">
+      <i class="fas fa-calendar-week"></i>
+      Esta Semana
+    </button>
+    <button 
+      class="filter-btn"
+      [class.active]="filtroActivo === 'mes'"
+      (click)="cambiarFiltro('mes')">
+      <i class="fas fa-calendar-alt"></i>
+      Este Mes
+    </button>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>Cargando citas...</p>
+  </div>
+
+  <div class="no-citas" *ngIf="!loading && citas.length === 0">
+    <i class="fas fa-calendar-times"></i>
+    <h3>No hay citas en este período</h3>
+    <p>Prueba cambiando el filtro para ver otras citas</p>
+  </div>
+
+  <div class="citas-list" *ngIf="!loading && citas.length > 0">
+    <div class="cita-card" *ngFor="let cita of citas">
+      <div class="cita-header">
+        <span class="badge" [ngClass]="getEstadoBadgeClass(cita.estado!)">
+          {{ getEstadoTexto(cita.estado!) }}
+        </span>
+        <span class="cita-id">#{{ cita.id }}</span>
+      </div>
+
+      <div class="cita-body">
+        <div class="cita-info">
+          <div class="info-row">
+            <i class="fas fa-user"></i>
+            <div>
+              <strong>Paciente:</strong>
+              <span>{{ cita.alumno_nombre }}</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <i class="fas fa-calendar"></i>
+            <div>
+              <strong>Fecha:</strong>
+              <span>{{ formatDate(cita.fecha) }}</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <i class="fas fa-clock"></i>
+            <div>
+              <strong>Horario:</strong>
+              <span>{{ cita.hora_inicio }} - {{ cita.hora_fin }}</span>
+            </div>
+          </div>
+
+          <div class="info-row" *ngIf="cita.motivo">
+            <i class="fas fa-comment-medical"></i>
+            <div>
+              <strong>Motivo:</strong>
+              <span>{{ cita.motivo }}</span>
+            </div>
+          </div>
+
+          <div class="info-row" *ngIf="cita.notas_alumno">
+            <i class="fas fa-sticky-note"></i>
+            <div>
+              <strong>Notas del paciente:</strong>
+              <span>{{ cita.notas_alumno }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cita-actions" *ngIf="cita.estado !== 'completada' && cita.estado !== 'cancelada'">
+          <button 
+            class="btn-confirmar"
+            *ngIf="cita.estado === 'pendiente'"
+            (click)="confirmarCita(cita)">
+            <i class="fas fa-check"></i>
+            <span>Confirmar</span>
+          </button>
+
+          <button 
+            class="btn-completar"
+            (click)="openCompletarModal(cita)">
+            <i class="fas fa-check-double"></i>
+            <span>Completar</span>
+          </button>
+
+          <button 
+            class="btn-reprogramar"
+            (click)="openReprogramarModal(cita)">
+            <i class="fas fa-redo"></i>
+            <span>Reprogramar</span>
+          </button>
+
+          <button 
+            class="btn-cancelar"
+            (click)="openCancelModal(cita)">
+            <i class="fas fa-times"></i>
+            <span>Cancelar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Cancelación -->
+<div class="modal-overlay" *ngIf="showCancelModal" (click)="closeCancelModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Cancelar Cita</h3>
+      <button class="close-btn" (click)="closeCancelModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p>¿Estás seguro de que deseas cancelar esta cita?</p>
+      
+      <div class="cita-details" *ngIf="citaACancelar">
+        <p><strong>Paciente:</strong> {{ citaACancelar.alumno_nombre }}</p>
+        <p><strong>Fecha:</strong> {{ formatDate(citaACancelar.fecha) }}</p>
+        <p><strong>Horario:</strong> {{ citaACancelar.hora_inicio }} - {{ citaACancelar.hora_fin }}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="motivoCancelacion">Motivo de la cancelación *</label>
+        <textarea 
+          id="motivoCancelacion"
+          [(ngModel)]="motivoCancelacion"
+          rows="3"
+          placeholder="Explica el motivo de la cancelación (se enviará al paciente)..."
+          required></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeCancelModal()">
+        Volver
+      </button>
+      <button class="btn-danger" (click)="cancelarCita()">
+        Confirmar Cancelación
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Reprogramación -->
+<div class="modal-overlay" *ngIf="showReprogramarModal" (click)="closeReprogramarModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Reprogramar Cita</h3>
+      <button class="close-btn" (click)="closeReprogramarModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p>Modifica la fecha y hora de la cita. El paciente será notificado del cambio.</p>
+      
+      <div class="cita-details" *ngIf="citaAReprogramar">
+        <p><strong>Cita actual:</strong></p>
+        <p>{{ formatDate(citaAReprogramar.fecha) }} - {{ citaAReprogramar.hora_inicio }} a {{ citaAReprogramar.hora_fin }}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="fechaReprogram">Nueva Fecha *</label>
+        <input 
+          type="date"
+          id="fechaReprogram"
+          [(ngModel)]="datosReprogramacion.fecha"
+          [min]="minDate"
+          required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="horaInicioReprogram">Hora Inicio *</label>
+          <input 
+            type="time"
+            id="horaInicioReprogram"
+            [(ngModel)]="datosReprogramacion.hora_inicio"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="horaFinReprogram">Hora Fin *</label>
+          <input 
+            type="time"
+            id="horaFinReprogram"
+            [(ngModel)]="datosReprogramacion.hora_fin"
+            required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="motivoReprogram">Motivo del cambio (opcional)</label>
+        <textarea 
+          id="motivoReprogram"
+          [(ngModel)]="datosReprogramacion.motivo_reprogramacion"
+          rows="2"
+          placeholder="Explica brevemente el motivo..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeReprogramarModal()">
+        Cancelar
+      </button>
+      <button class="btn-primary" (click)="reprogramarCita()">
+        Reprogramar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Completar -->
+<div class="modal-overlay" *ngIf="showCompletarModal" (click)="closeCompletarModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Completar Cita</h3>
+      <button class="close-btn" (click)="closeCompletarModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p>Marca esta cita como completada y agrega notas sobre la consulta.</p>
+      
+      <div class="cita-details" *ngIf="citaACompletar">
+        <p><strong>Paciente:</strong> {{ citaACompletar.alumno_nombre }}</p>
+        <p><strong>Fecha:</strong> {{ formatDate(citaACompletar.fecha) }}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="notasCita">Notas de la consulta (opcional)</label>
+        <textarea 
+          id="notasCita"
+          [(ngModel)]="notasCita"
+          rows="4"
+          placeholder="Observaciones, recomendaciones, seguimiento..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeCompletarModal()">
+        Cancelar
+      </button>
+      <button class="btn-success" (click)="completarCita()">
+        Marcar como Completada
+      </button>
+    </div>
+  </div>
+</div>

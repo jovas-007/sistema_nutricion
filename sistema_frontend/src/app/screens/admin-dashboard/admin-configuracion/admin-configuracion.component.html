@@ -1,0 +1,71 @@
+<div class="admin-configuracion">
+  <div class="header">
+    <h1><i class="fas fa-cog"></i> Configuración del Sistema</h1>
+    <button class="btn-save" (click)="guardarConfiguracion()" [disabled]="cargando">
+      <i class="fas fa-save"></i> Guardar Cambios
+    </button>
+  </div>
+
+  <div *ngIf="mensaje" class="success-message"><i class="fas fa-check-circle"></i> {{ mensaje }}</div>
+  <div *ngIf="error" class="error-message"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+
+  <div *ngIf="configuracion && !cargando" class="config-container">
+    <!-- Horarios de Atención -->
+    <div class="config-section">
+      <h2><i class="fas fa-clock"></i> Horarios de Atención</h2>
+      <div class="horarios-grid">
+        <div *ngFor="let dia of ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo']" class="horario-item">
+          <div class="dia-header">
+            <label class="checkbox">
+              <input type="checkbox" [(ngModel)]="configuracion.horarios_atencion[dia].activo">
+              <span>{{ dia | titlecase }}</span>
+            </label>
+          </div>
+          <div class="horario-inputs" [class.disabled]="!configuracion.horarios_atencion[dia].activo">
+            <input type="time" [(ngModel)]="configuracion.horarios_atencion[dia].inicio" [disabled]="!configuracion.horarios_atencion[dia].activo">
+            <span>-</span>
+            <input type="time" [(ngModel)]="configuracion.horarios_atencion[dia].fin" [disabled]="!configuracion.horarios_atencion[dia].activo">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nota: La duración de cita ahora se configura individualmente por cada nutriólogo -->
+
+    <!-- Notificaciones -->
+    <div class="config-section">
+      <h2><i class="fas fa-envelope"></i> Notificaciones</h2>
+      <div class="form-group">
+        <label class="checkbox">
+          <input type="checkbox" [(ngModel)]="configuracion.notificaciones_email">
+          <span>Activar notificaciones por email</span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label class="checkbox">
+          <input type="checkbox" [(ngModel)]="configuracion.recordatorios_cita.activo">
+          <span>Activar recordatorios de citas</span>
+        </label>
+      </div>
+      <div class="form-group" *ngIf="configuracion.recordatorios_cita.activo">
+        <label>Horas de anticipación</label>
+        <input type="number" [(ngModel)]="configuracion.recordatorios_cita.horas_anticipacion" class="form-control" min="1" max="72">
+      </div>
+    </div>
+
+    <!-- Días Festivos -->
+    <div class="config-section">
+      <h2><i class="fas fa-calendar-times"></i> Días Festivos</h2>
+      <p class="note">Días en los que no habrá atención</p>
+      <div class="festivos-list">
+        <div *ngFor="let fecha of configuracion.dias_festivos; let i = index" class="festivo-item">
+          <input type="date" [(ngModel)]="configuracion.dias_festivos[i]" class="form-control">
+          <button class="btn-remove" (click)="configuracion.dias_festivos.splice(i, 1)"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+      <button class="btn-add" (click)="configuracion.dias_festivos.push('')"><i class="fas fa-plus"></i> Agregar Día Festivo</button>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando configuración...</div>
+</div>

@@ -1,0 +1,82 @@
+<div class="resumen-container">
+  <h2 class="section-title">Resumen de Citas</h2>
+
+  <div class="loading" *ngIf="loading">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>Cargando resumen...</p>
+  </div>
+
+  <div class="error-message" *ngIf="error && !loading">
+    <i class="fas fa-exclamation-circle"></i>
+    <p>{{ error }}</p>
+  </div>
+
+  <div class="cards-grid" *ngIf="!loading && !error">
+    <div class="stat-card vigentes">
+      <div class="card-icon">
+        <i class="fas fa-calendar-check"></i>
+      </div>
+      <div class="card-content">
+        <h3>{{ resumen.vigentes }}</h3>
+        <p>Citas Vigentes</p>
+      </div>
+    </div>
+
+    <div class="stat-card pendientes">
+      <div class="card-icon">
+        <i class="fas fa-clock"></i>
+      </div>
+      <div class="card-content">
+        <h3>{{ resumen.pendientes }}</h3>
+        <p>Pendientes</p>
+      </div>
+    </div>
+
+    <div class="stat-card confirmadas">
+      <div class="card-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <div class="card-content">
+        <h3>{{ resumen.confirmadas }}</h3>
+        <p>Confirmadas</p>
+      </div>
+    </div>
+
+    <div class="stat-card completadas">
+      <div class="card-icon">
+        <i class="fas fa-check-double"></i>
+      </div>
+      <div class="card-content">
+        <h3>{{ resumen.completadas }}</h3>
+        <p>Completadas</p>
+      </div>
+    </div>
+
+    <div class="stat-card canceladas">
+      <div class="card-icon">
+        <i class="fas fa-times-circle"></i>
+      </div>
+      <div class="card-content">
+        <h3>{{ resumen.canceladas }}</h3>
+        <p>Canceladas</p>
+      </div>
+    </div>
+
+    <div class="stat-card reprogramacion">
+      <div class="card-icon">
+        <i class="fas fa-redo"></i>
+      </div>
+      <div class="card-content">
+        <h3>{{ resumen.reprogramacion_solicitada }}</h3>
+        <p>Reprogramación Solicitada</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section" *ngIf="!loading && !error">
+    <div class="info-card">
+      <i class="fas fa-info-circle"></i>
+      <p>Las citas vigentes incluyen las que están <strong>pendientes, confirmadas y con solicitud de reprogramación</strong>.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-section">
+        <i class="fas fa-heartbeat"></i>
+        <h3>Nutrición BUAP</h3>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button 
+        class="nav-item" 
+        [class.active]="activeSection === 'citas'"
+        (click)="setActiveSection('citas')">
+        <i class="fas fa-calendar-check"></i>
+        <span>Mis Citas</span>
+      </button>
+
+      <button 
+        class="nav-item" 
+        [class.active]="activeSection === 'agendar'"
+        (click)="setActiveSection('agendar')">
+        <i class="fas fa-calendar-plus"></i>
+        <span>Agendar Cita</span>
+      </button>
+
+      <button 
+        class="nav-item" 
+        [class.active]="activeSection === 'gestion'"
+        (click)="setActiveSection('gestion')">
+        <i class="fas fa-tasks"></i>
+        <span>Gestión de Citas</span>
+      </button>
+
+      <button 
+        class="nav-item" 
+        [class.active]="activeSection === 'perfil'"
+        (click)="setActiveSection('perfil')">
+        <i class="fas fa-user-edit"></i>
+        <span>Editar Perfil</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="welcome-section">
+      <h1>Bienvenido, {{ userName }}</h1>
+      <p class="subtitle">Gestiona tus citas nutricionales</p>
+    </div>
+
+    <!-- Sección de Citas (Resumen) -->
+    <div class="content-section" *ngIf="activeSection === 'citas'">
+      <app-resumen-citas></app-resumen-citas>
+    </div>
+
+    <!-- Sección de Agendar -->
+    <div class="content-section" *ngIf="activeSection === 'agendar'">
+      <app-agendar-cita></app-agendar-cita>
+    </div>
+
+    <!-- Sección de Gestión -->
+    <div class="content-section" *ngIf="activeSection === 'gestion'">
+      <app-gestion-citas></app-gestion-citas>
+    </div>
+
+    <!-- Sección de Editar Perfil -->
+    <div class="content-section" *ngIf="activeSection === 'perfil'">
+      <app-editar-perfil-alumno></app-editar-perfil-alumno>
+    </div>
+  </main>
+</div>

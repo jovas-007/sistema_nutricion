@@ -1,0 +1,118 @@
+<div class="admin-alumnos">
+  <div class="header">
+    <h1><i class="fas fa-user-graduate"></i> Gestión de Alumnos</h1>
+    <button class="btn-refresh" (click)="cargarAlumnos()">
+      <i class="fas fa-sync-alt" [class.spinning]="cargando"></i> Actualizar
+    </button>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    <i class="fas fa-exclamation-circle"></i> {{ error }}
+    <button (click)="error = ''" class="btn-close-error">✕</button>
+  </div>
+
+  <!-- Estadísticas Generales -->
+  <div *ngIf="alumnosData" class="stats-grid">
+    <div class="stat-card total"><i class="fas fa-users"></i><div><h3>{{ alumnosData.estadisticas_generales.total_alumnos }}</h3><p>Total Alumnos</p></div></div>
+    <div class="stat-card male"><i class="fas fa-male"></i><div><h3>{{ alumnosData.estadisticas_generales.alumnos_hombres }} ({{ alumnosData.estadisticas_generales.porcentaje_hombres }}%)</h3><p>Hombres</p></div></div>
+    <div class="stat-card female"><i class="fas fa-female"></i><div><h3>{{ alumnosData.estadisticas_generales.alumnos_mujeres }} ({{ alumnosData.estadisticas_generales.porcentaje_mujeres }}%)</h3><p>Mujeres</p></div></div>
+    <div class="stat-card visits"><i class="fas fa-calendar-check"></i><div><h3>{{ alumnosData.estadisticas_generales.promedio_visitas_general.toFixed(2) }}</h3><p>Promedio Visitas</p></div></div>
+    <div class="stat-card week"><i class="fas fa-calendar-week"></i><div><h3>{{ alumnosData.estadisticas_generales.promedio_visitas_semana.toFixed(2) }}</h3><p>Promedio Semana</p></div></div>
+    <div class="stat-card month"><i class="fas fa-calendar"></i><div><h3>{{ alumnosData.estadisticas_generales.promedio_visitas_mes.toFixed(2) }}</h3><p>Promedio Mes</p></div></div>
+  </div>
+
+  <!-- Listado de Alumnos -->
+  <div *ngIf="alumnosData && !cargando" class="alumnos-grid">
+    <div *ngFor="let alumno of alumnosData.alumnos" class="alumno-card">
+      <div class="card-header">
+        <div class="avatar" [class.male]="alumno.sexo === 'Masculino'">
+          <i class="fas" [class.fa-male]="alumno.sexo === 'Masculino'" [class.fa-female]="alumno.sexo === 'Femenino'"></i>
+        </div>
+        <div class="info">
+          <h3>{{ alumno.user.nombre }} {{ alumno.user.apellido_paterno }} {{ alumno.user.apellido_materno }}</h3>
+          <p><i class="fas fa-envelope"></i> {{ alumno.user.email }}</p>
+          <p><i class="fas fa-id-badge"></i> {{ alumno.matricula }}</p>
+          <p><i class="fas fa-graduation-cap"></i> {{ alumno.carrera }} - Sem. {{ alumno.semestre }}</p>
+        </div>
+      </div>
+
+      <div class="estadisticas">
+        <div class="stat-item"><i class="fas fa-calendar-check"></i>{{ alumno.estadisticas.total_citas }} citas</div>
+        <div class="stat-item"><i class="fas fa-check-circle"></i>{{ alumno.estadisticas.citas_completadas }} completadas</div>
+        <div class="stat-item"><i class="fas fa-times-circle"></i>{{ alumno.estadisticas.citas_canceladas }} canceladas</div>
+        <div class="stat-item"><i class="fas fa-weight"></i>{{ alumno.peso }} kg / {{ alumno.altura }} cm</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-edit" (click)="abrirModalEditar(alumno)"><i class="fas fa-edit"></i> Editar</button>
+        <button class="btn-delete" (click)="abrirModalEliminar(alumno)"><i class="fas fa-trash-alt"></i> Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando alumnos...</div>
+</div>
+
+<!-- Modal Editar -->
+<div class="modal-overlay" *ngIf="modalEditar" (click)="cerrarModalEditar()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2><i class="fas fa-edit"></i> Editar Alumno</h2>
+      <button class="btn-close" (click)="cerrarModalEditar()">✕</button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="form-group"><label>Nombre</label><input type="text" [(ngModel)]="formEditar.user.nombre" class="form-control"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Apellido Paterno</label><input type="text" [(ngModel)]="formEditar.user.apellido_paterno" class="form-control"></div>
+        <div class="form-group"><label>Apellido Materno</label><input type="text" [(ngModel)]="formEditar.user.apellido_materno" class="form-control"></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" [(ngModel)]="formEditar.user.email" class="form-control"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Matrícula</label><input type="text" [(ngModel)]="formEditar.alumno.matricula" class="form-control"></div>
+        <div class="form-group"><label>Semestre</label><input type="number" [(ngModel)]="formEditar.alumno.semestre" class="form-control"></div>
+      </div>
+      <div class="form-group"><label>Carrera</label><input type="text" [(ngModel)]="formEditar.alumno.carrera" class="form-control"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Fecha de Nacimiento</label><input type="date" [(ngModel)]="formEditar.alumno.fecha_nacimiento" class="form-control"></div>
+        <div class="form-group">
+          <label>Sexo</label>
+          <select [(ngModel)]="formEditar.alumno.sexo" class="form-control">
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Peso (kg)</label><input type="number" [(ngModel)]="formEditar.alumno.peso" class="form-control"></div>
+        <div class="form-group"><label>Altura (cm)</label><input type="number" [(ngModel)]="formEditar.alumno.altura" class="form-control"></div>
+      </div>
+      <div class="form-group"><label>Nueva Contraseña (dejar vacío para no cambiar)</label><input type="password" [(ngModel)]="formEditar.user.password" class="form-control" placeholder="Nueva contraseña"></div>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="cerrarModalEditar()">Cancelar</button>
+      <button class="btn-save" (click)="guardarEdicion()"><i class="fas fa-save"></i> Guardar Cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Eliminar -->
+<div class="modal-overlay" *ngIf="modalEliminar" (click)="cerrarModalEliminar()">
+  <div class="modal-content modal-small" (click)="$event.stopPropagation()">
+    <div class="modal-header danger">
+      <h2><i class="fas fa-exclamation-triangle"></i> Confirmar Eliminación</h2>
+      <button class="btn-close" (click)="cerrarModalEliminar()">✕</button>
+    </div>
+    
+    <div class="modal-body">
+      <p>¿Estás seguro de que deseas eliminar al alumno <strong>{{ (alumnoSeleccionado?.user?.nombre || '') }} {{ (alumnoSeleccionado?.user?.apellido_paterno || '') }}</strong>?</p>
+      <p class="warning-text">Esta acción no se puede deshacer. Solo se permite eliminar si no tiene citas pendientes.</p>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="cerrarModalEliminar()">Cancelar</button>
+      <button class="btn-delete" (click)="confirmarEliminar()"><i class="fas fa-trash-alt"></i> Eliminar</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,120 @@
+<div class="editar-perfil-container">
+  <div class="header-section">
+    <h2><i class="fas fa-user-edit"></i> Mi Perfil</h2>
+    <p class="subtitle">Visualiza y edita tu información personal</p>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <i class="fas fa-spinner fa-spin"></i>
+    <span>Cargando información...</span>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="profile-card" *ngIf="!isLoading">
+    <!-- Messages -->
+    <div class="alert alert-success" *ngIf="successMessage">
+      <i class="fas fa-check-circle"></i> {{ successMessage }}
+    </div>
+    <div class="alert alert-danger" *ngIf="errorMessage">
+      <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+    </div>
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="avatar">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <div class="user-info">
+        <h3>{{ alumno.nombre }} {{ alumno.apellido_paterno }}</h3>
+        <span class="badge">Alumno</span>
+      </div>
+      <button class="edit-btn" (click)="toggleEdit()" *ngIf="!isEditing">
+        <i class="fas fa-pen"></i> Editar
+      </button>
+    </div>
+
+    <!-- Profile Form -->
+    <form class="profile-form">
+      <div class="form-section">
+        <h4><i class="fas fa-id-card"></i> Información Personal</h4>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" [(ngModel)]="alumno.nombre" name="nombre" [disabled]="!isEditing">
+          </div>
+          <div class="form-group">
+            <label>Apellido Paterno</label>
+            <input type="text" [(ngModel)]="alumno.apellido_paterno" name="apellido_paterno" [disabled]="!isEditing">
+          </div>
+          <div class="form-group">
+            <label>Apellido Materno</label>
+            <input type="text" [(ngModel)]="alumno.apellido_materno" name="apellido_materno" [disabled]="!isEditing">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Matrícula</label>
+            <input type="text" [(ngModel)]="alumno.matricula" name="matricula" disabled>
+          </div>
+          <div class="form-group">
+            <label>Correo Electrónico</label>
+            <input type="email" [(ngModel)]="alumno.email" name="email" disabled>
+          </div>
+          <div class="form-group">
+            <label>Carrera</label>
+            <input type="text" [(ngModel)]="alumno.carrera" name="carrera" [disabled]="!isEditing">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Semestre</label>
+            <input type="number" [(ngModel)]="alumno.semestre" name="semestre" [disabled]="!isEditing" placeholder="Ej: 5">
+          </div>
+          <div class="form-group">
+            <label>Fecha de Nacimiento</label>
+            <input type="date" [(ngModel)]="alumno.fecha_nacimiento" name="fecha_nacimiento" [disabled]="!isEditing">
+          </div>
+          <div class="form-group">
+            <label>Sexo</label>
+            <select [(ngModel)]="alumno.sexo" name="sexo" [disabled]="!isEditing">
+              <option value="">Seleccionar</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h4><i class="fas fa-weight"></i> Datos Físicos</h4>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Altura (cm)</label>
+            <input type="number" [(ngModel)]="alumno.altura" name="altura" [disabled]="!isEditing" placeholder="Ej: 170">
+          </div>
+          <div class="form-group">
+            <label>Peso (kg)</label>
+            <input type="number" [(ngModel)]="alumno.peso" name="peso" [disabled]="!isEditing" placeholder="Ej: 70">
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions" *ngIf="isEditing">
+        <button type="button" class="btn-cancel" (click)="cancelEdit()">
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+        <button type="button" class="btn-save" (click)="saveChanges()" [disabled]="isSaving">
+          <i class="fas fa-save" *ngIf="!isSaving"></i>
+          <i class="fas fa-spinner fa-spin" *ngIf="isSaving"></i>
+          {{ isSaving ? 'Guardando...' : 'Guardar Cambios' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

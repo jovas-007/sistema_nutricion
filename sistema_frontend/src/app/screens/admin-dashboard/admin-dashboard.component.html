@@ -1,0 +1,78 @@
+<div class="admin-dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">
+      <i class="fas fa-user-shield"></i>
+      <h2>Admin Panel</h2>
+    </div>
+
+    <div class="welcome-message">
+      <p>Bienvenido,</p>
+      <h3>{{ nombreAdmin }}</h3>
+    </div>
+
+    <nav class="menu">
+      <button 
+        class="menu-item" 
+        [class.active]="seccionActual === 'dashboard'"
+        (click)="cambiarSeccion('dashboard')">
+        <i class="fas fa-chart-line"></i>
+        <span>Dashboard General</span>
+      </button>
+
+      <button 
+        class="menu-item" 
+        [class.active]="seccionActual === 'nutriologos'"
+        (click)="cambiarSeccion('nutriologos')">
+        <i class="fas fa-user-md"></i>
+        <span>Nutriólogos</span>
+      </button>
+
+      <button 
+        class="menu-item" 
+        [class.active]="seccionActual === 'alumnos'"
+        (click)="cambiarSeccion('alumnos')">
+        <i class="fas fa-user-graduate"></i>
+        <span>Alumnos</span>
+      </button>
+
+      <button 
+        class="menu-item" 
+        [class.active]="seccionActual === 'configuracion'"
+        (click)="cambiarSeccion('configuracion')">
+        <i class="fas fa-cog"></i>
+        <span>Configuración</span>
+      </button>
+
+      <button 
+        class="menu-item logout" 
+        (click)="cerrarSesion()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Contenido Principal -->
+  <div class="main-content">
+    <!-- Dashboard General -->
+    <div *ngIf="seccionActual === 'dashboard'" class="seccion">
+      <app-admin-dashboard-general></app-admin-dashboard-general>
+    </div>
+
+    <!-- Nutriólogos -->
+    <div *ngIf="seccionActual === 'nutriologos'" class="seccion">
+      <app-admin-nutriologos></app-admin-nutriologos>
+    </div>
+
+    <!-- Alumnos -->
+    <div *ngIf="seccionActual === 'alumnos'" class="seccion">
+      <app-admin-alumnos></app-admin-alumnos>
+    </div>
+
+    <!-- Configuración -->
+    <div *ngIf="seccionActual === 'configuracion'" class="seccion">
+      <app-admin-configuracion></app-admin-configuracion>
+    </div>
+  </div>
+</div>

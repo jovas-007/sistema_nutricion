@@ -1,0 +1,154 @@
+<div class="wrapper">
+  <!-- Va a englobar todo el formulario con la cabecera -->
+  <div class="section-registro">
+      <div class="body-registro">
+        <div class="row mt-3 mb-3">
+          <div class="form-group col-12">
+            <label class="title-user" for="tipo_usuario">Ingresa Los Datos Del Nutriólogo</label>
+          </div>
+        </div>
+        <mat-form-field class="mat-input" appearance="outline">
+            <mat-label>ID de nutriólogo (9 dígitos)</mat-label>
+            <input matInput [(ngModel)]="nutriologo.id_nutri" name="id" placeholder="Ej: 123456789" [disabled]="editar" (input)="formatearId()" maxlength="9" pattern="\d*">
+        </mat-form-field>
+        <div *ngIf="errors.id_nutri" class="invalid-feedback">{{ errors.id_nutri }}</div>
+
+        <mat-form-field class="mat-input" appearance="outline">
+            <mat-label>Nombre</mat-label>
+            <input matInput [(ngModel)]="nutriologo.nombre" placeholder="Escribe nombre">
+        </mat-form-field>
+        <div *ngIf="errors.nombre" class="invalid-feedback">{{ errors.nombre }}</div>
+
+        <div class="row">
+            <div class="col-6">
+                <mat-form-field class="mat-input" appearance="outline">
+                    <mat-label>Apellido Paterno</mat-label>
+                    <input matInput [(ngModel)]="nutriologo.apellido_paterno" placeholder="Apellido paterno">
+                </mat-form-field>
+                <div *ngIf="errors.apellido_paterno" class="invalid-feedback">{{ errors.apellido_paterno }}</div>
+            </div>
+            <div class="col-6">
+                <mat-form-field class="mat-input" appearance="outline">
+                    <mat-label>Apellido Materno</mat-label>
+                    <input matInput [(ngModel)]="nutriologo.apellido_materno" placeholder="Apellido materno">
+                </mat-form-field>
+                <div *ngIf="errors.apellido_materno" class="invalid-feedback">{{ errors.apellido_materno }}</div>
+            </div>
+        </div>
+
+        <mat-form-field class="mat-input" appearance="outline">
+            <mat-label>Correo electrónico</mat-label>
+            <input matInput [(ngModel)]="nutriologo.email" placeholder="Escribe correo electrónico" [disabled]="editar">
+        </mat-form-field>
+        <div *ngIf="errors.email" class="invalid-feedback">{{ errors.email }}</div>
+
+        <mat-form-field class="mat-input" appearance="outline">
+            <mat-label>Especialidad</mat-label>
+            <input matInput [(ngModel)]="nutriologo.especialidad" placeholder="Especialidad">
+        </mat-form-field>
+        <div *ngIf="errors.especialidad" class="invalid-feedback">{{ errors.especialidad }}</div>
+
+        <mat-form-field class="mat-input" appearance="outline" *ngIf="!editar">
+            <mat-label>Contraseña</mat-label>
+            <input matInput [(ngModel)]="nutriologo.password" type="{{ inputType_1 }}" placeholder="Escribe contraseña">
+            <mat-icon matSuffix class="eye-icon" (click)="showPassword()">{{hide_1 ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </mat-form-field>
+        <div *ngIf="errors.password" class="invalid-feedback">{{ errors.password }}</div>
+
+        <mat-form-field class="mat-input" appearance="outline" *ngIf="!editar">
+            <mat-label>Confirmar contraseña</mat-label>
+            <input matInput [(ngModel)]="nutriologo.confirmar_password" type="{{ inputType_2 }}" placeholder="Confirma la contraseña">
+            <mat-icon matSuffix class="eye-icon" (click)="showPwdConfirmar()">{{hide_2 ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </mat-form-field>
+        <div *ngIf="errors.confirmar_password" class="invalid-feedback">{{ errors.confirmar_password }}</div>
+
+        <!-- Días de trabajo -->
+        <div class="row mt-3 mb-3">
+          <div class="form-group col-12">
+            <label class="title-materias" for="dias_trabajo">Días y Horarios de Trabajo</label>
+            <p class="subtitle-info">Selecciona los días que trabajas y define el horario de cada día</p>
+          </div>
+        </div>
+        
+        <!-- Botones de días -->
+        <div class="button-group-dias">
+          <button 
+            *ngFor="let dia of diasDisponibles"
+            type="button"
+            class="btn"
+            [class.btn-primary]="isDiaSelected(dia)"
+            [class.btn-outline-primary]="!isDiaSelected(dia)"
+            (click)="toggleDia(dia)">
+            {{ dia }}
+          </button>
+        </div>
+        <div *ngIf="errors.horarios_trabajo" class="invalid-feedback">{{ errors.horarios_trabajo }}</div>
+
+        <!-- Horarios específicos por día -->
+        <div class="horarios-por-dia" *ngIf="getDiasSeleccionados().length > 0">
+          <div class="horario-dia-item" *ngFor="let dia of getDiasSeleccionados()">
+            <div class="dia-label">{{ dia }}</div>
+            <div class="horario-inputs">
+              <mat-form-field appearance="outline" class="time-input">
+                <mat-label>Entrada</mat-label>
+                <input matInput type="time" [(ngModel)]="horariosTrabajo[dia].inicio" (change)="onHorarioDiaChange()">
+              </mat-form-field>
+              <span class="horario-separator">a</span>
+              <mat-form-field appearance="outline" class="time-input">
+                <mat-label>Salida</mat-label>
+                <input matInput type="time" [(ngModel)]="horariosTrabajo[dia].fin" (change)="onHorarioDiaChange()">
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horario de comida -->
+        <div class="row mt-3 mb-2">
+          <div class="form-group col-12">
+            <label class="title-materias" for="horario_comida">Horario de Comida</label>
+            <p class="subtitle-info">Define tu horario de comida (no se agendarán citas en este horario)</p>
+          </div>
+        </div>
+        <div class="row horario-comida-row">
+          <div class="col-6">
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Inicio comida</mat-label>
+                <input matInput type="time" [(ngModel)]="nutriologo.horario_comida_inicio" (change)="onHorarioComidaChange()">
+            </mat-form-field>
+          </div>
+          <div class="col-6">
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Fin comida</mat-label>
+                <input matInput type="time" [(ngModel)]="nutriologo.horario_comida_fin" (change)="onHorarioComidaChange()">
+            </mat-form-field>
+          </div>
+        </div>
+        <div *ngIf="advertenciaComida" class="warning-feedback">
+          <i class="fas fa-exclamation-triangle"></i> {{ advertenciaComida }}
+        </div>
+
+        <!-- Duración de cita -->
+        <div class="row mt-3 mb-2">
+          <div class="form-group col-12">
+            <label class="title-materias" for="duracion_cita">Duración de Citas</label>
+            <p class="subtitle-info">Selecciona la duración de cada cita con tus pacientes</p>
+          </div>
+        </div>
+        <mat-form-field class="mat-input" appearance="outline">
+            <mat-label>Duración (minutos)</mat-label>
+            <mat-select [(ngModel)]="nutriologo.duracion_cita">
+              <mat-option *ngFor="let duracion of duracionesDisponibles" [value]="duracion">
+                {{ duracion }} minutos
+              </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div *ngIf="errors.duracion_cita" class="invalid-feedback">{{ errors.duracion_cita }}</div>
+
+        <div class="section-buttons">
+            <button class="btn btn-danger" (click)="regresar()">Cancelar</button>
+            <button *ngIf="!editar" class="btn btn-primary" type="submit" (click)="registrar()">Registrar</button>
+            <button *ngIf="editar" class="btn btn-primary" type="submit" (click)="actualizar()">Actualizar</button>
+        </div>
+      </div>
+  </div>
+</div>

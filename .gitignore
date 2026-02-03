@@ -1,0 +1,172 @@
+# ==================================================
+# Sistema de Nutricion BUAP - .gitignore
+# ==================================================
+
+# ==================================================
+# Python / Django Backend
+# ==================================================
+
+# Bytecode y cache de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+env/
+
+# Base de datos local SQLite
+*.sqlite3
+db.sqlite3
+
+# Archivos de configuracion local
+*.env
+.env
+.env.local
+.env.*.local
+
+# Archivos de migraciones generados (opcional, descomentar si no se quieren)
+# **/migrations/*.py
+# !**/migrations/__init__.py
+
+# Logs de Django
+*.log
+django-debug.log
+
+# Archivos estaticos recolectados
+staticfiles/
+static_collected/
+
+# Archivos de media subidos por usuarios
+media/
+
+# Configuracion MySQL local
+my.cnf
+
+# ==================================================
+# Node.js / Angular Frontend
+# ==================================================
+
+# Dependencias de Node
+node_modules/
+
+# Cache de Angular
+.angular/
+
+# Compilados de Angular
+dist/
+tmp/
+out-tsc/
+
+# Logs de npm/yarn
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Lock files (opcional, descomentar si se prefiere no versionarlos)
+# package-lock.json
+# yarn.lock
+
+# ==================================================
+# IDEs y Editores
+# ==================================================
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# JetBrains (PyCharm, WebStorm, etc.)
+.idea/
+*.iml
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ==================================================
+# Sistemas Operativos
+# ==================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.fuse_hidden*
+.Trash-*
+
+# ==================================================
+# Testing y Coverage
+# ==================================================
+
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
+.coverage.*
+*.cover
+
+# pytest
+.pytest_cache/
+
+# Karma/Jasmine
+testem.log
+/libpeerconnection.log
+
+# ==================================================
+# Build y Deployment
+# ==================================================
+
+# Docker
+*.log
+docker-compose.override.yml
+
+# Google App Engine
+app.yaml.bak
+
+# ==================================================
+# Archivos temporales y miscelaneos
+# ==================================================
+
+# Archivos temporales
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Sass cache
+.sass-cache/
+
+# Archivos de conexion
+connect.lock
+
+# Typings
+typings/
+
+# Bazel
+bazel-out/

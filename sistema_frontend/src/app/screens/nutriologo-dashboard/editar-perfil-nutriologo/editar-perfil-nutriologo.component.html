@@ -1,0 +1,186 @@
+<div class="editar-perfil-container">
+  <div class="header-section">
+    <h2><i class="fas fa-user-md"></i> Mi Perfil Profesional</h2>
+    <p class="subtitle">Visualiza y edita tu información profesional</p>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <i class="fas fa-spinner fa-spin"></i>
+    <span>Cargando información...</span>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="profile-card" *ngIf="!isLoading">
+    <!-- Messages -->
+    <div class="alert alert-success" *ngIf="successMessage">
+      <i class="fas fa-check-circle"></i> {{ successMessage }}
+    </div>
+    <div class="alert alert-danger" *ngIf="errorMessage">
+      <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+    </div>
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="avatar">
+        <i class="fas fa-user-md"></i>
+      </div>
+      <div class="user-info">
+        <h3>Dr. {{ nutriologo.nombre }} {{ nutriologo.apellido_paterno }}</h3>
+        <span class="badge">Nutriólogo</span>
+        <span class="specialty" *ngIf="nutriologo.especialidad">{{ nutriologo.especialidad }}</span>
+      </div>
+      <button class="edit-btn" (click)="toggleEdit()" *ngIf="!isEditing">
+        <i class="fas fa-pen"></i> Editar
+      </button>
+    </div>
+
+    <!-- Profile Form -->
+    <form class="profile-form">
+      <div class="form-section">
+        <h4><i class="fas fa-id-card"></i> Información Personal</h4>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" [(ngModel)]="nutriologo.nombre" name="nombre" [disabled]="!isEditing">
+          </div>
+          <div class="form-group">
+            <label>Apellido Paterno</label>
+            <input type="text" [(ngModel)]="nutriologo.apellido_paterno" name="apellido_paterno" [disabled]="!isEditing">
+          </div>
+          <div class="form-group">
+            <label>Apellido Materno</label>
+            <input type="text" [(ngModel)]="nutriologo.apellido_materno" name="apellido_materno" [disabled]="!isEditing">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Correo Electrónico</label>
+            <input type="email" [(ngModel)]="nutriologo.email" name="email" disabled>
+          </div>
+          <div class="form-group">
+            <label>ID Nutriólogo</label>
+            <input type="text" [(ngModel)]="nutriologo.id_nutri" name="id_nutri" disabled>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h4><i class="fas fa-briefcase-medical"></i> Información Profesional</h4>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Especialidad</label>
+            <input type="text" [(ngModel)]="nutriologo.especialidad" name="especialidad" [disabled]="!isEditing" placeholder="Ej: Nutrición deportiva">
+          </div>
+        </div>
+      </div>
+
+      <!-- Horarios de Trabajo -->
+      <div class="form-section">
+        <h4><i class="fas fa-calendar-alt"></i> Horarios de Trabajo</h4>
+        
+        <!-- Días de trabajo -->
+        <div class="dias-trabajo-section">
+          <label class="section-label"><i class="fas fa-calendar-check"></i> Selecciona los días que trabajas</label>
+          <div class="dias-trabajo-grid">
+            <div *ngFor="let dia of diasDisponibles" 
+                 class="dia-item" 
+                 [class.selected]="isDiaSelected(dia)"
+                 [class.disabled]="!isEditing"
+                 (click)="isEditing && toggleDia(dia)">
+              <i class="fas" [class.fa-check-circle]="isDiaSelected(dia)" [class.fa-circle]="!isDiaSelected(dia)"></i>
+              <span>{{ dia }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horarios por día -->
+        <div class="horarios-dias-container" *ngIf="getDiasSeleccionados().length > 0">
+          <label class="section-label"><i class="fas fa-clock"></i> Configura el horario de cada día</label>
+          <div class="horarios-grid">
+            <div *ngFor="let dia of getDiasSeleccionados()" class="horario-dia-card">
+              <div class="dia-header">
+                <i class="fas fa-calendar-day"></i> {{ dia }}
+              </div>
+              <div class="horario-inputs">
+                <div class="input-time">
+                  <label><i class="fas fa-sign-in-alt"></i> Entrada</label>
+                  <input type="time" [(ngModel)]="horariosTrabajo[dia].inicio" 
+                         [name]="'inicio_' + dia" 
+                         [disabled]="!isEditing"
+                         (change)="onHorarioDiaChange()">
+                </div>
+                <div class="input-time">
+                  <label><i class="fas fa-sign-out-alt"></i> Salida</label>
+                  <input type="time" [(ngModel)]="horariosTrabajo[dia].fin" 
+                         [name]="'fin_' + dia" 
+                         [disabled]="!isEditing"
+                         (change)="onHorarioDiaChange()">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mensaje cuando no hay días seleccionados -->
+        <div class="no-dias-mensaje" *ngIf="getDiasSeleccionados().length === 0 && isEditing">
+          <i class="fas fa-info-circle"></i>
+          <span>Selecciona al menos un día de trabajo para configurar los horarios</span>
+        </div>
+      </div>
+
+      <!-- Horario de Comida -->
+      <div class="form-section">
+        <h4><i class="fas fa-utensils"></i> Horario de Comida</h4>
+        <p class="section-hint"><i class="fas fa-info-circle"></i> Por defecto de 2:00 PM a 3:00 PM. Durante este horario no se agendarán citas.</p>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-hourglass-start"></i> Inicio de comida</label>
+            <input type="time" [(ngModel)]="nutriologo.horario_comida_inicio" name="horario_comida_inicio" 
+                   [disabled]="!isEditing" (change)="onHorarioComidaChange()">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-hourglass-end"></i> Fin de comida</label>
+            <input type="time" [(ngModel)]="nutriologo.horario_comida_fin" name="horario_comida_fin" 
+                   [disabled]="!isEditing" (change)="onHorarioComidaChange()">
+          </div>
+        </div>
+        
+        <div class="advertencia-comida" *ngIf="advertenciaComida">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span>{{ advertenciaComida }}</span>
+        </div>
+      </div>
+
+      <!-- Duración de Citas -->
+      <div class="form-section">
+        <h4><i class="fas fa-clock"></i> Duración de Citas</h4>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-stopwatch"></i> Duración de cada cita</label>
+            <select [(ngModel)]="nutriologo.duracion_cita" name="duracion_cita" [disabled]="!isEditing">
+              <option *ngFor="let dur of duracionesDisponibles" [value]="dur">{{ dur }} minutos</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions" *ngIf="isEditing">
+        <button type="button" class="btn-cancel" (click)="cancelEdit()">
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+        <button type="button" class="btn-save" (click)="saveChanges()" [disabled]="isSaving">
+          <i class="fas fa-save" *ngIf="!isSaving"></i>
+          <i class="fas fa-spinner fa-spin" *ngIf="isSaving"></i>
+          {{ isSaving ? 'Guardando...' : 'Guardar Cambios' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

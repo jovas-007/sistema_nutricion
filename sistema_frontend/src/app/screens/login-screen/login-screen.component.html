@@ -1,0 +1,59 @@
+<section class="login">
+  <div class="wrapper">
+    <div class="section-left">
+      <div class="brand">
+        <img src="/assets/images/Buap.png" class="logo-buap" alt="BUAP">
+        <img src="/assets/images/FCCBuap.png" class="logo-fcc" alt="FCC BUAP">
+      </div>
+      <div class="hero-copy">
+        <p class="pill">Nutrición integral</p>
+        <h1>Bienestar que se agenda y se mide</h1>
+        <p class="subtitle">Gestiona citas, seguimiento y métricas de salud desde un panel seguro.</p>
+        <div class="chips">
+          <span>Agenda rápida</span>
+          <span>Seguimiento personalizado</span>
+          <span>Historial seguro</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-right">
+      <div class="card">
+        <div class="card-header">
+          <div class="badge">Acceso seguro</div>
+          <div class="accent-dot"></div>
+        </div>
+        <div class="card-body">
+          <h3 class="title">Inicio de sesión</h3>
+          <p class="caption">Entra para administrar citas, alumnos y nutriólogos.</p>
+          <div class="container-inputs">
+            <div class="form-field">
+              <label for="email">Correo o usuario</label>
+              <input type="email" [(ngModel)]="username" id="email" placeholder="correo@ejemplo.com">
+              <div *ngIf="errors.username" class="invalid-feedback">{{ errors.username }}</div>
+            </div>
+
+            <div class="form-field">
+              <label for="password">Contraseña</label>
+              <div class="input-group">
+                <input type="{{type}}" [(ngModel)]="password" id="password" name="password_user" placeholder="••••••••" (keyup.enter)="login()">
+                <button class="icon-btn" type="button" (click)="showPassword()" aria-label="Mostrar u ocultar contraseña">
+                  <i *ngIf="type == 'password'" class="bi bi-eye-fill"></i>
+                  <i *ngIf="type == 'text'" class="bi bi-eye-slash-fill"></i>
+                </button>
+              </div>
+              <div *ngIf="errors.password" class="invalid-feedback">{{ errors.password }}</div>
+            </div>
+
+            <div class="links">
+              <a (click)="forgotPassword()">Olvidé mi contraseña</a>
+            </div>
+
+            <button class="primary" type="submit" (click)="login()">Iniciar sesión</button>
+            <button class="ghost" type="button" (click)="registrar()">Registrarse</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

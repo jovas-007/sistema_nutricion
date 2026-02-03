@@ -1,0 +1,599 @@
+// Variables de color azul
+$primary-blue: #0d3b66;
+$secondary-blue: #1565c0;
+$light-blue: #1976d2;
+$accent-blue: #2196f3;
+
+.editar-perfil-container {
+  padding: 20px;
+}
+
+.header-section {
+  margin-bottom: 24px;
+  
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: $primary-blue;
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+    i {
+      color: $secondary-blue;
+    }
+  }
+  
+  .subtitle {
+    color: #6c757d;
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px;
+  color: #6c757d;
+  font-size: 16px;
+  
+  i {
+    font-size: 24px;
+    color: $secondary-blue;
+  }
+}
+
+.profile-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  margin: 0;
+  border-radius: 0;
+  font-size: 14px;
+  
+  &.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border-bottom: 1px solid #c3e6cb;
+  }
+  
+  &.alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border-bottom: 1px solid #f5c6cb;
+  }
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, $primary-blue 0%, $secondary-blue 100%);
+  color: #ffffff;
+  
+  .avatar {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    
+    i {
+      font-size: 36px;
+      color: #ffffff;
+    }
+  }
+  
+  .user-info {
+    flex: 1;
+    
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    
+    .badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 8px;
+    }
+    
+    .specialty {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 14px;
+      font-style: italic;
+    }
+  }
+  
+  .edit-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: #ffffff;
+    }
+  }
+}
+
+.profile-form {
+  padding: 24px;
+}
+
+.form-section {
+  margin-bottom: 28px;
+  
+  &:last-of-type {
+    margin-bottom: 0;
+  }
+  
+  h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: $primary-blue;
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    i {
+      color: $secondary-blue;
+    }
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.form-group {
+  label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 5px;
+    
+    i {
+      color: $secondary-blue;
+      font-size: 11px;
+    }
+  }
+  
+  input, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #333;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    
+    &:focus {
+      outline: none;
+      border-color: $secondary-blue;
+      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.15);
+    }
+    
+    &:disabled {
+      background: #f8f9fa;
+      color: #6c757d;
+      cursor: not-allowed;
+    }
+  }
+  
+  select {
+    cursor: pointer;
+    
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid #e9ecef;
+  
+  button {
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+  
+  .btn-cancel {
+    background: #f8f9fa;
+    border: 2px solid #dee2e6;
+    color: #6c757d;
+    
+    &:hover:not(:disabled) {
+      background: #e9ecef;
+      border-color: #ced4da;
+    }
+  }
+  
+  .btn-save {
+    background: linear-gradient(135deg, $primary-blue 0%, $secondary-blue 100%);
+    border: none;
+    color: #ffffff;
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(21, 101, 192, 0.35);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    
+    .user-info {
+      .badge, .specialty {
+        display: block;
+        margin: 4px 0;
+      }
+    }
+    
+    .edit-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+    
+    button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+// Estilos para sección de horarios
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 10px;
+  
+  i {
+    color: $secondary-blue;
+    font-size: 14px;
+  }
+}
+
+.section-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5a6a7a;
+  font-size: 12px;
+  margin: 0 0 14px 0;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border-left: 3px solid $secondary-blue;
+  
+  i {
+    color: $secondary-blue;
+    font-size: 14px;
+  }
+}
+
+.no-dias-mensaje {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border: 1px solid $accent-blue;
+  border-radius: 8px;
+  color: $secondary-blue;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 12px;
+  
+  i {
+    font-size: 16px;
+    color: $light-blue;
+  }
+}
+
+.dias-trabajo-section {
+  margin-bottom: 16px;
+}
+
+.dias-trabajo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dia-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6c757d;
+  background: #ffffff;
+  min-width: 90px;
+  justify-content: center;
+  
+  &:hover:not(.disabled) {
+    border-color: $secondary-blue;
+    background: rgba(21, 101, 192, 0.05);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(21, 101, 192, 0.15);
+  }
+  
+  &.selected {
+    border-color: $secondary-blue;
+    background: linear-gradient(135deg, rgba(21, 101, 192, 0.1) 0%, rgba(13, 59, 102, 0.12) 100%);
+    color: $primary-blue;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(21, 101, 192, 0.2);
+    
+    i {
+      color: $secondary-blue;
+    }
+  }
+  
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  
+  i {
+    font-size: 14px;
+    color: #ced4da;
+    transition: all 0.2s ease;
+  }
+}
+
+.horarios-dias-container {
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.horario-dia-card {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+  }
+  
+  .dia-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(135deg, $primary-blue 0%, $secondary-blue 100%);
+    color: #ffffff;
+    padding: 10px 12px;
+    font-weight: 600;
+    font-size: 13px;
+    text-align: center;
+    
+    i {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+  }
+  
+  .horario-inputs {
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    background: #fafbfc;
+    
+    .input-time {
+      flex: 1;
+      min-width: 70px;
+      
+      label {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        color: #6c757d;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-align: center;
+        
+        i {
+          display: none;
+        }
+      }
+      
+      input {
+        width: 100%;
+        padding: 8px 6px;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        font-size: 13px;
+        background: #ffffff;
+        color: #333;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        text-align: center;
+        box-sizing: border-box;
+        
+        &:focus {
+          outline: none;
+          border-color: $secondary-blue;
+          box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.15);
+        }
+        
+        &:disabled {
+          background: #f1f3f4;
+          color: #6c757d;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+.advertencia-comida {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  color: #856404;
+  font-size: 12px;
+  margin-top: 12px;
+  font-weight: 500;
+  
+  i {
+    font-size: 16px;
+    color: #f39c12;
+  }
+}
+
+// Estilos específicos para horario de comida y duración
+.form-section {
+  .form-row {
+    .form-group {
+      select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 32px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .dias-trabajo-grid {
+    justify-content: center;
+  }
+  
+  .dia-item {
+    min-width: 90px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .horarios-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .dias-trabajo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .dia-item {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .horarios-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .horario-dia-card .horario-inputs {
+    padding: 10px;
+    gap: 8px;
+  }
+}

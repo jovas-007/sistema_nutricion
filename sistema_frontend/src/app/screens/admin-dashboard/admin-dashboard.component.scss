@@ -1,0 +1,150 @@
+.admin-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  .sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+
+    .logo {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 20px;
+
+      i {
+        font-size: 48px;
+        margin-bottom: 10px;
+        color: #fff;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+      }
+    }
+
+    .welcome-message {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      text-align: center;
+
+      p {
+        margin: 0;
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      h3 {
+        margin: 5px 0 0 0;
+        font-size: 18px;
+        font-weight: 600;
+      }
+    }
+
+    .menu {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+
+      .menu-item {
+        background: transparent;
+        border: none;
+        color: white;
+        padding: 15px 20px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+
+        i {
+          font-size: 20px;
+          width: 25px;
+        }
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+          transform: translateX(5px);
+        }
+
+        &.active {
+          background: rgba(255, 255, 255, 0.2);
+          font-weight: 600;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        &.logout {
+          margin-top: auto;
+          background: rgba(255, 59, 48, 0.2);
+          
+          &:hover {
+            background: rgba(255, 59, 48, 0.3);
+          }
+        }
+      }
+    }
+  }
+
+  .main-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    background: #f5f7fa;
+
+    .seccion {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      min-height: calc(100vh - 60px);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-dashboard {
+    flex-direction: column;
+
+    .sidebar {
+      width: 100%;
+      padding: 15px;
+
+      .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        .menu-item {
+          flex: 1;
+          min-width: 120px;
+          justify-content: center;
+          
+          span {
+            display: none;
+          }
+
+          &.logout {
+            margin-top: 0;
+          }
+        }
+      }
+    }
+
+    .main-content {
+      padding: 15px;
+    }
+  }
+}

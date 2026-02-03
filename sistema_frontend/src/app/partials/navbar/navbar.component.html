@@ -1,0 +1,72 @@
+<div class="wrapper" *ngIf="tipo === 'registro-usuarios'; else fullNavbar">
+  <nav class="navbar navbar-registro">
+    <div class="navbar-content">
+      <span class="navbar-brand">Registro de usuarios del sistema</span>
+      <div class="profile">
+        <div class="dropdown">
+          <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle"></i>
+            <span class="user-label">Mi cuenta</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li *ngIf="token != ''"><a class="dropdown-item" (click)="logout()"><i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión</a></li>
+            <li *ngIf="token == ''"><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<ng-template #fullNavbar>
+  <div class="wrapper">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" id="principal" aria-current="page" (click)="clickNavLink('home')">Inicio</a>
+            </li>
+            <li class="nav-item" *ngIf="rol!='alumno'">
+              <a class="nav-link" id="alumno" aria-current="page" (click)="clickNavLink('alumnos')">Alumnos</a>
+            </li>
+            <li class="nav-item" *ngIf="rol!='maestro' && rol!='alumno'">
+              <a class="nav-link" id="maestro" (click)="clickNavLink('maestros')">Maestros</a>
+            </li>
+            <li class="nav-item" *ngIf="rol=='administrador'">
+              <a class="nav-link" id="graficas" (click)="clickNavLink('graficas')">Gráficas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" id="materias" (click)="clickNavLink('materias')">Materias</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Registrar
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" (click)="goRegistro()" *ngIf="rol!='alumno'">Alumnos</a></li>
+                <li><a class="dropdown-item" (click)="goRegistro()" *ngIf="rol!='maestro' && rol!='alumno'">Maestros</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" (click)="goMaterias()">Materias</a></li>
+              </ul>
+            </li>
+          </ul>
+          <form class="d-flex">
+            <div class="dropdown">
+              <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle"></i>
+              </button>
+              <ul class="dropdown-menu">
+                <li *ngIf="token != ''"><a class="dropdown-item" (click)="logout()">Cerrar Sesión</a></li>
+                <li *ngIf="token == ''"><a class="dropdown-item" href="#">Iniciar Sesión</a></li>
+              </ul>
+            </div>
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+</ng-template>

@@ -1,0 +1,325 @@
+/* ============================================
+   NAVBAR - Diseño completo de barra
+   ============================================ */
+
+/* ============================================
+   WRAPPER
+   ============================================ */
+.wrapper {
+  width: 100%;
+}
+
+/* ============================================
+   NAVBAR PRINCIPAL
+   ============================================ */
+.navbar {
+  width: 100%;
+  min-height: 70px;
+  padding: 0 !important;
+  background: linear-gradient(135deg, #0d3b66 0%, #1a5276 50%, #0d3b66 100%);
+  border-bottom: 3px solid #00b894;
+  box-shadow: 0 4px 20px rgba(13, 59, 102, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   NAVBAR DE REGISTRO
+   ============================================ */
+.navbar-registro {
+  width: 100%;
+  min-height: 70px;
+  padding: 0 !important;
+  background: linear-gradient(135deg, #0d3b66 0%, #1a5276 50%, #0d3b66 100%);
+  border-bottom: 3px solid #00b894;
+  box-shadow: 0 4px 20px rgba(13, 59, 102, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.navbar-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  min-height: 70px;
+}
+
+/* ============================================
+   BRAND / TÍTULO
+   ============================================ */
+.navbar-brand {
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-family: 'Nexa', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  margin: 0 !important;
+  padding: 0;
+  text-decoration: none;
+  
+  &:hover {
+    color: #55efc4;
+    text-decoration: none;
+  }
+}
+
+/* ============================================
+   PERFIL / DROPDOWN
+   ============================================ */
+.profile {
+  position: relative;
+}
+
+.profile .btn,
+.dropdown-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(0, 184, 148, 0.6);
+  border-radius: 12px;
+  color: #ffffff;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Nexa', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover,
+  &:focus {
+    background: rgba(0, 184, 148, 0.3);
+    border-color: #00b894;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 184, 148, 0.35);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.bi-person-circle {
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.user-label {
+  font-family: 'Nexa', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dropdown-toggle {
+  &::after {
+    margin-left: 8px;
+    border-top-color: #00b894;
+  }
+}
+
+/* ============================================
+   MENÚ DROPDOWN
+   ============================================ */
+.dropdown-menu {
+  background: linear-gradient(180deg, #0d3b66 0%, #062642 100%);
+  border: 2px solid rgba(0, 184, 148, 0.5);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  padding: 8px 0;
+  margin-top: 10px !important;
+  min-width: 200px;
+  position: absolute;
+  z-index: 1050;
+}
+
+.dropdown-menu-end {
+  right: 0 !important;
+  left: auto !important;
+}
+
+.dropdown-menu[data-bs-popper] {
+  right: 0 !important;
+  left: auto !important;
+}
+
+.dropdown-menu .dropdown-item {
+  color: rgba(255, 255, 255, 0.9);
+  padding: 12px 20px;
+  font-family: 'Nexa', 'Segoe UI', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  
+  i {
+    font-size: 16px;
+    color: #00b894;
+  }
+  
+  &:hover {
+    background: rgba(0, 184, 148, 0.25);
+    color: #ffffff;
+    padding-left: 26px;
+  }
+  
+  &:active {
+    background: rgba(0, 184, 148, 0.4);
+  }
+}
+
+.dropdown-divider {
+  border-color: rgba(0, 184, 148, 0.3);
+  margin: 6px 12px;
+}
+
+/* ============================================
+   NAVBAR COMPLETO (FULL NAVBAR)
+   ============================================ */
+.bg-light {
+  background: linear-gradient(135deg, #0d3b66 0%, #1a5276 50%, #0d3b66 100%) !important;
+  border-bottom: 3px solid #00b894;
+  box-shadow: 0 4px 20px rgba(13, 59, 102, 0.4);
+}
+
+.nav-link {
+  font-size: 17px;
+  font-family: 'Nexa', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9) !important;
+  margin: 0 !important;
+  padding: 20px 18px !important;
+  transition: all 0.3s ease;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 70%;
+    height: 3px;
+    background: #00b894;
+    transition: transform 0.3s ease;
+  }
+  
+  &:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08);
+    
+    &::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+  }
+}
+
+.navbar-nav li a {
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+}
+
+.navbar-nav li a:hover {
+  background: rgba(0, 184, 148, 0.2);
+  color: #ffffff;
+  margin: 0;
+}
+
+.navbar-expand-lg .navbar-nav .nav-link {
+  padding: 20px 18px !important;
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link.show {
+  font-size: 17px;
+  font-family: 'Nexa', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  color: #ffffff !important;
+}
+
+.active {
+  background: rgba(0, 184, 148, 0.3) !important;
+  margin: 0 !important;
+}
+
+/* ============================================
+   TOGGLER (Móvil)
+   ============================================ */
+.navbar-toggler {
+  border: 2px solid rgba(0, 184, 148, 0.6);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-right: 15px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: rgba(0, 184, 148, 0.2);
+    border-color: #00b894;
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.3);
+  }
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  vertical-align: middle;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 991.98px) {
+  .navbar-content {
+    padding: 0 20px;
+  }
+  
+  .navbar-brand {
+    font-size: 18px;
+  }
+  
+  .navbar-collapse {
+    background: rgba(6, 38, 66, 0.98);
+    margin-top: 0;
+    padding: 16px;
+    border-top: 1px solid rgba(0, 184, 148, 0.3);
+  }
+  
+  .nav-link {
+    text-align: left;
+    padding: 14px 16px !important;
+    margin: 4px 0 !important;
+    border-radius: 8px;
+    
+    &::after {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-content {
+    padding: 0 15px;
+  }
+  
+  .navbar-brand {
+    font-size: 16px;
+  }
+  
+  .user-label {
+    display: none;
+  }
+  
+  .profile .btn,
+  .dropdown-toggle {
+    padding: 8px 12px;
+  }
+  
+  .bi-person-circle {
+    font-size: 18px;
+  }
+}

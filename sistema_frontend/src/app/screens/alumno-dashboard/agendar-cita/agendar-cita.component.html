@@ -1,0 +1,129 @@
+<div class="agendar-container">
+  <h2 class="section-title">Agendar Nueva Cita</h2>
+
+  <div class="alert success" *ngIf="success">
+    <i class="fas fa-check-circle"></i>
+    <span>{{ success }}</span>
+  </div>
+
+  <div class="alert error" *ngIf="error">
+    <i class="fas fa-exclamation-circle"></i>
+    <span>{{ error }}</span>
+  </div>
+
+  <div class="form-card">
+    <form (ngSubmit)="agendarCita()">
+      <!-- Selección de Nutriólogo -->
+      <div class="form-group">
+        <label for="nutriologo">
+          <i class="fas fa-user-md"></i>
+          Nutriólogo
+        </label>
+        <select 
+          id="nutriologo" 
+          [(ngModel)]="cita.nutriologo" 
+          name="nutriologo"
+          (change)="onNutriologoChange()"
+          [disabled]="loadingNutriologos"
+          required>
+          <option value="0">Selecciona un nutriólogo</option>
+          <option *ngFor="let nutri of nutriologos" [value]="nutri.id">
+            {{ nutri.nombre }} {{ nutri.apellidos }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Información del nutriólogo seleccionado -->
+      <div class="nutri-info" *ngIf="nutriologoSeleccionado">
+        <h4>Información del Nutriólogo</h4>
+        <div class="info-grid">
+          <div class="info-item">
+            <strong>Días de trabajo:</strong>
+            <span>{{ nutriologoSeleccionado.dias_trabajo?.join(', ') || 'No especificado' }}</span>
+          </div>
+          <div class="info-item">
+            <strong>Horario:</strong>
+            <span>{{ nutriologoSeleccionado.horario_inicio }} - {{ nutriologoSeleccionado.horario_fin }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selección de Fecha -->
+      <div class="form-group">
+        <label for="fecha">
+          <i class="fas fa-calendar-alt"></i>
+          Fecha
+        </label>
+        <input 
+          type="date" 
+          id="fecha" 
+          [(ngModel)]="cita.fecha" 
+          name="fecha"
+          [min]="minDate"
+          (change)="onFechaChange()"
+          [disabled]="!cita.nutriologo"
+          required>
+      </div>
+
+      <!-- Horarios Disponibles -->
+      <div class="form-group" *ngIf="cita.fecha && cita.nutriologo">
+        <label>
+          <i class="fas fa-clock"></i>
+          Horarios Disponibles
+        </label>
+
+        <div class="loading-horarios" *ngIf="loadingHorarios">
+          <i class="fas fa-spinner fa-spin"></i>
+          <span>Cargando horarios...</span>
+        </div>
+
+        <div class="horarios-grid" *ngIf="!loadingHorarios && horariosDisponibles.length > 0">
+          <button 
+            type="button"
+            *ngFor="let horario of horariosDisponibles"
+            class="horario-btn"
+            [class.selected]="cita.hora_inicio === horario.hora_inicio"
+            [class.disponible]="horario.disponible"
+            [class.ocupado]="!horario.disponible"
+            [disabled]="!horario.disponible"
+            (click)="onHorarioSelect(horario)">
+            <i class="fas" [class.fa-check-circle]="horario.disponible" [class.fa-times-circle]="!horario.disponible"></i>
+            <span>{{ horario.hora_inicio }} - {{ horario.hora_fin }}</span>
+          </button>
+        </div>
+
+        <div class="no-horarios" *ngIf="!loadingHorarios && horariosDisponibles.length === 0">
+          <i class="fas fa-calendar-times"></i>
+          <p>No hay horarios disponibles para esta fecha</p>
+        </div>
+      </div>
+
+      <!-- Motivo de la Cita -->
+      <div class="form-group">
+        <label for="motivo">
+          <i class="fas fa-comment-medical"></i>
+          Motivo de la Cita
+        </label>
+        <textarea 
+          id="motivo" 
+          [(ngModel)]="cita.motivo" 
+          name="motivo"
+          rows="4"
+          placeholder="Describe brevemente el motivo de tu consulta..."
+          required></textarea>
+      </div>
+
+      <!-- Botones -->
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="resetForm()">
+          <i class="fas fa-times"></i>
+          Cancelar
+        </button>
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-calendar-check"></i>
+          Agendar Cita
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
