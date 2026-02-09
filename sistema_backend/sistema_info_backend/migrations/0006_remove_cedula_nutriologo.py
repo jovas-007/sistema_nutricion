@@ -10,16 +10,14 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RenameIndex(
-            model_name='passwordresettoken',
-            new_name='sistema_inf_token_8b5176_idx',
-            old_name='sistema_inf_token_idx',
-        ),
-        migrations.RenameIndex(
-            model_name='passwordresettoken',
-            new_name='sistema_inf_expires_ad8876_idx',
-            old_name='sistema_inf_exp_idx',
-        ),
+            migrations.RemoveIndex(
+                model_name='passwordresettoken',
+                name='sistema_inf_token_idx',
+            ),
+            migrations.RemoveIndex(
+                model_name='passwordresettoken',
+                name='sistema_inf_exp_idx',
+            ),
         migrations.RemoveField(
             model_name='nutriologo',
             name='cedula',
